@@ -16,16 +16,9 @@ def linear_regression_gradient_descent(X: np.ndarray, y: np.ndarray, alpha: floa
     m, n = X.shape
     y = y.reshape(-1, 1)  # Ensure y is a column vector
     theta = np.zeros((n, 1))  # Initialize weights to zeros
-
-    # Your code here: implement gradient descent
-    # hope
-    # goal: find the MSE, proportionally scale each weight according to the MSE loss 
-    # neural net = weight (0's) * features 
-    # find each gradient 
-    # scale each weight according to its grad
     for i in range(iterations):
-        pred = np.matmul(X, theta) # Scalar
-        error = pred - y 
-        grad = np.matmul(X.T, error/ len(error))
+        pred = X @ theta
+        error = pred - y
+        grad = X.T @ (error / m)
         theta = theta - (grad * alpha)
     return theta.flatten()
