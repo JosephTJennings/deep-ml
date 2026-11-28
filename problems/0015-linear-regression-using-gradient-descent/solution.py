@@ -26,6 +26,6 @@ def linear_regression_gradient_descent(X: np.ndarray, y: np.ndarray, alpha: floa
     for i in range(iterations):
         pred = np.matmul(X, theta) # Scalar
         error = pred - y 
-        grad = np.matmul(X.T, error) / len(error)
+        grad = np.matmul(X.T, error/ len(error))
         theta = theta - (grad * alpha)
     return theta.flatten()
